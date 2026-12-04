@@ -24,11 +24,11 @@ BEGIN
 	BEGIN TRY
 		SET @batch_start_time = GETDATE();
 		PRINT '=======================================================';
-		PRINT 'Loding the Bronze layer';
+		PRINT 'Loading the Bronze layer';
 		PRINT '=======================================================';
 
 		PRINT '-------------------------------------------------------';
-		PRINT 'Loding the CRM Tables';
+		PRINT 'Loading the CRM Tables';
 		PRINT '-------------------------------------------------------';
 
 		SET @start_time = GETDATE();
@@ -81,7 +81,7 @@ BEGIN
 
 	    PRINT ' ';
 		PRINT '-------------------------------------------------------';
-		PRINT 'Loding the ERP Tables';
+		PRINT 'Loading the ERP Tables';
 		PRINT '-------------------------------------------------------';
 
 		SET @start_time = GETDATE();
@@ -135,13 +135,13 @@ BEGIN
 
 		PRINT 'Loading Bronze layer is completed:'
 		SET @batch_end_time = GETDATE();
-		PRINT 'Loding time of Bronze Layer: ' + CAST(DATEDIFF(second, @batch_start_time, @batch_end_time) AS NVARCHAR) + 'seconds.';
+		PRINT 'Loading time of Bronze Layer: ' + CAST(DATEDIFF(second, @batch_start_time, @batch_end_time) AS NVARCHAR) + 'seconds.';
 
 
 	END TRY
 	BEGIN CATCH
 		PRINT '=============================================================='
-		PRINT 'ERROR OCCURED DURING LODING BRONZE LAYER'
+		PRINT 'ERROR OCCURED DURING LOADING BRONZE LAYER'
 		PRINT '--------------------------------------------------------------'
 		PRINT 'Error Message: ' + ERROR_MESSAGE();
 		PRINT 'Error Number: ' + CAST(ERROR_NUMBER() AS NVARCHAR);
