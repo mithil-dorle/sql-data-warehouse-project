@@ -49,8 +49,8 @@ BEGIN
 			cst_key,
 			TRIM(cst_firstname) AS cst_firstname,
 			TRIM(cst_lastname) AS cst_lastname,
-			CASE WHEN UPPER(TRIM(cst_material_status)) = 'S' THEN 'Single'
-				 WHEN UPPER(TRIM(cst_material_status)) = 'M' THEN 'Married'
+			CASE WHEN UPPER(TRIM(cst_marital_status)) = 'S' THEN 'Single'
+				 WHEN UPPER(TRIM(cst_marital_status)) = 'M' THEN 'Married'
 				 ELSE 'n/a'
 			END cst_marital_status,
 			CASE WHEN UPPER(TRIM(cst_gndr)) = 'M' THEN 'Male'
