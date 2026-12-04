@@ -3,7 +3,7 @@
 Stored Procedure: Load Silver Layer (Bronze -> Silver)
 ==============================================================================================
 Script Purpose:
-      This procedure will load the data from 'bronze' schema to 'Silver' after doing some transformations.
+      This procedure will populate the silver tables after doing ETL(Extract, Transform, Load) on the bronze tables.
       It perform following actions:
             - Truncate the 'silver' tables before loading data.
             - use the 'BULK INSERT' command to load data from CSV files to bronze tables.
@@ -40,7 +40,7 @@ BEGIN
 			cst_key,
 			cst_firstname,
 			cst_lastname,
-			cst_material_status,
+			cst_marital_status,
 			cst_gndr,
 			cst_create_date)
 
@@ -52,7 +52,7 @@ BEGIN
 			CASE WHEN UPPER(TRIM(cst_material_status)) = 'S' THEN 'Single'
 				 WHEN UPPER(TRIM(cst_material_status)) = 'M' THEN 'Married'
 				 ELSE 'n/a'
-			END cst_material_status,
+			END cst_marital_status,
 			CASE WHEN UPPER(TRIM(cst_gndr)) = 'M' THEN 'Male'
 				 WHEN UPPER(TRIM(cst_gndr)) = 'F' THEN 'Female'
 				 ELSE 'n/a'
